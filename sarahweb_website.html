@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SarahWeb — mwongozo rahisi wa kujifunza kutengeneza blog na tovuti kwa HTML, CSS na JavaScript.">
+  <meta name="theme-color" content="#0b3d2e">
+  <title>SarahWeb | Jifunze Kutengeneza Tovuti</title>
+  <style>
+    :root{
+      --green:#0b3d2e;--green2:#126448;--mint:#dff5e9;--lime:#b9ed78;
+      --ink:#17251f;--muted:#60736a;--paper:#f5f8f5;--white:#fff;
+      --line:#dce8df;--shadow:0 18px 50px rgba(11,61,46,.10);--radius:22px
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+    a{color:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{text-decoration:none;font-weight:900;font-size:1.45rem;letter-spacing:-.8px;color:var(--green)}
+    .logo span{color:#46a878}
+    .navlinks{display:flex;align-items:center;gap:22px;list-style:none}
+    .navlinks a{text-decoration:none;font-size:.93rem;font-weight:700;color:#40564b}
+    .navlinks a:hover{color:#15905c}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .lang{display:flex;padding:4px;background:#edf5ef;border-radius:30px}
+    .lang button{border:0;background:transparent;padding:7px 11px;border-radius:22px;font-weight:800;color:var(--green);cursor:pointer}
+    .lang button.active{background:var(--green);color:white}
+    .menu-btn{display:none;border:0;background:var(--mint);color:var(--green);padding:9px 12px;border-radius:10px;font-size:1.2rem}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(5,42,31,.96),rgba(12,91,61,.88)),url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85') center/cover;color:white}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-120px;top:-180px;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+    .hero-inner{position:relative;z-index:1;min-height:570px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;padding:76px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-weight:800;letter-spacing:1.6px;text-transform:uppercase;font-size:.76rem;margin-bottom:18px}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--lime)}
+    h1{font-size:clamp(2.5rem,5vw,4.7rem);line-height:1.08;letter-spacing:-2px;margin-bottom:22px}
+    .hero p{max-width:590px;color:#d9eee3;font-size:1.08rem;margin-bottom:28px}
+    .actions{display:flex;flex-wrap:wrap;gap:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border:0;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(0,0,0,.15)}
+    .btn-primary{background:var(--lime);color:#173b28}
+    .btn-outline{border:1px solid rgba(255,255,255,.45);color:white;background:rgba(255,255,255,.08)}
+    .hero-visual{position:relative}
+    .hero-visual img{width:100%;height:350px;object-fit:cover;border-radius:28px;border:7px solid rgba(255,255,255,.13);box-shadow:0 25px 70px rgba(0,0,0,.25)}
+    .float-note{position:absolute;bottom:22px;left:-24px;background:white;color:var(--green);padding:14px 18px;border-radius:15px;box-shadow:var(--shadow);font-weight:800}
+    .float-note small{display:block;color:var(--muted);font-weight:600}
+    .stats{background:white;border-bottom:1px solid var(--line)}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:25px 0;text-align:center}
+    .stat strong{display:block;color:var(--green);font-size:1.55rem}
+    .stat span{color:var(--muted);font-size:.9rem}
+    section{padding:82px 0}
+    .section-head{max-width:700px;margin-bottom:35px}
+    .kicker{color:#16885a;text-transform:uppercase;letter-spacing:1.5px;font-weight:900;font-size:.76rem;margin-bottom:8px}
+    h2{font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.2;letter-spacing:-1px;color:var(--green);margin-bottom:12px}
+    .section-head p{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+    .about-photo{position:relative}
+    .about-photo img{width:100%;height:390px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .photo-tag{position:absolute;right:-12px;bottom:22px;background:var(--lime);padding:12px 17px;border-radius:12px;color:var(--green);font-weight:900}
+    .about-copy p{color:var(--muted);margin:12px 0 20px}
+    .ticks{list-style:none;display:grid;gap:12px}
+    .ticks li{display:flex;gap:11px;align-items:flex-start;font-weight:650}
+    .ticks li:before{content:"✓";flex:0 0 25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-weight:900}
+    .goals{background:#edf5ef}
+    .goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .goal-card{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 28px rgba(11,61,46,.05);transition:transform .25s,box-shadow .25s}
+    .goal-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .goal-top{padding:25px 25px 15px}
+    .goal-number{display:inline-flex;background:var(--mint);color:var(--green);padding:5px 11px;border-radius:30px;font-size:.76rem;font-weight:900;margin-bottom:13px}
+    .goal-card h3{font-size:1.25rem;color:var(--green);margin-bottom:8px}
+    .goal-card p{color:var(--muted);font-size:.94rem}
+    .goal-card ul{padding:0 25px 20px 45px;color:#40564b;font-size:.9rem}
+    .goal-card li{margin:5px 0}
+    .video{padding:0 20px 22px}
+    .video-label{font-size:.82rem;font-weight:900;color:var(--green);margin:0 0 9px 4px}
+    .video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#102d22;border-radius:14px;overflow:hidden}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .step{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}
+    .step-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--mint);font-size:1.4rem;margin-bottom:15px}
+    .step h3{color:var(--green);margin-bottom:8px}
+    .step p{font-size:.92rem;color:var(--muted)}
+    .contact{background:linear-gradient(130deg,#092f23,#126448);color:white}
+    .contact .kicker{color:var(--lime)}
+    .contact h2{color:white}
+    .contact .section-head p{color:#d2e7dc}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .contact-card{background:white;color:var(--ink);border-radius:20px;padding:28px}
+    .contact-card h3{color:var(--green);margin-bottom:16px}
+    .field{margin-bottom:15px}
+    .field label{display:block;font-weight:800;font-size:.88rem;margin-bottom:6px;color:#344c40}
+    .field input,.field textarea{width:100%;padding:13px 14px;border:1px solid #d5e3d9;border-radius:10px;font:inherit;outline:none}
+    .field input:focus,.field textarea:focus{border-color:#2c9b69;box-shadow:0 0 0 3px #dff5e9}
+    .wa-panel{background:#e7f6ed;color:var(--green);border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:center}
+    .wa-icon{font-size:2.3rem;margin-bottom:10px}
+    .wa-panel h3{font-size:1.45rem;margin-bottom:8px}
+    .wa-panel p{color:#526b5d;margin-bottom:15px}
+    .phone{font-size:1.65rem;font-weight:950;letter-spacing:1px;margin:0 0 18px}
+    .btn-wa{background:#168b55;color:white;align-self:flex-start}
+    .form-hint{font-size:.8rem;color:#6a7d72;margin-top:12px}
+    footer{background:#06271d;color:#c6dfd1;padding:28px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    footer a{color:var(--lime);text-decoration:none}
+    .backtop{position:fixed;right:20px;bottom:20px;width:45px;height:45px;border:0;border-radius:50%;background:var(--lime);color:var(--green);font-size:1.2rem;font-weight:900;box-shadow:var(--shadow);cursor:pointer;display:none}
+    .backtop.show{display:block}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      .navlinks.open{display:flex}.menu-btn{display:block}
+      .hero-inner{grid-template-columns:1fr;padding:65px 0}.hero-visual{max-width:560px}.hero-visual img{height:300px}
+      .about-grid{grid-template-columns:1fr}.about-photo{max-width:600px}.goal-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      section{padding:62px 0}.stats-grid{gap:10px}.stat strong{font-size:1.25rem}.stat span{font-size:.78rem}
+      .steps-grid,.contact-grid{grid-template-columns:1fr}.hero-inner{min-height:auto}.hero-visual img{height:250px}
+      .float-note{left:8px;bottom:10px}.about-photo img{height:290px}.contact-card,.wa-panel{padding:22px}
+      h1{letter-spacing:-1.2px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="#mwanzo">Sarah<span>Web.</span></a>
+      <ul class="navlinks" id="navlinks">
+        <li><a href="#kuhusu" data-sw="Kuhusu" data-en="About">Kuhusu</a></li>
+        <li><a href="#malengo" data-sw="Malengo" data-en="Goals">Malengo</a></li>
+        <li><a href="#hatua" data-sw="Hatua za kuanza" data-en="Getting started">Hatua za kuanza</a></li>
+        <li><a href="#mawasiliano" data-sw="Mawasiliano" data-en="Contact">Mawasiliano</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang" aria-label="Chagua lugha">
+          <button class="active" id="swBtn" type="button" onclick="setLanguage('sw')">SW</button>
+          <button id="enBtn" type="button" onclick="setLanguage('en')">EN</button>
+        </div>
+        <button class="menu-btn" type="button" aria-label="Fungua menyu" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="mwanzo">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow" data-sw="JIFUNZE • JENGA • SHIRIKISHA" data-en="LEARN • BUILD • SHARE">JIFUNZE • JENGA • SHIRIKISHA</div>
+          <h1 data-sw="Mawazo yako. Tovuti yako. <span style='color:#b9ed78'>Safari yako.</span>" data-en="Your ideas. Your website. <span style='color:#b9ed78'>Your journey.</span>">Mawazo yako. Tovuti yako. <span style="color:#b9ed78">Safari yako.</span></h1>
+          <p data-sw="Karibu SarahWeb! Jifunze kutengeneza blog na tovuti kuanzia mwanzo kwa maelekezo rahisi, mifano ya vitendo na video za YouTube." data-en="Welcome to SarahWeb! Learn to create a blog or website from scratch with simple guidance, practical examples and YouTube lessons.">Karibu SarahWeb! Jifunze kutengeneza blog na tovuti kuanzia mwanzo kwa maelekezo rahisi, mifano ya vitendo na video za YouTube.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#malengo" data-sw="Anza kujifunza ↓" data-en="Start learning ↓">Anza kujifunza ↓</a>
+            <a class="btn btn-outline" href="https://wa.me/255634212964" target="_blank" rel="noopener" data-sw="Wasiliana WhatsApp ↗" data-en="Chat on WhatsApp ↗">Wasiliana WhatsApp ↗</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85" alt="Kompyuta mezani kwa ajili ya kutengeneza tovuti">
+          <div class="float-note">💻 <span data-sw="Jifunze kwa vitendo" data-en="Learn by doing">Jifunze kwa vitendo</span><small data-sw="Hatua moja baada ya nyingine" data-en="One step at a time">Hatua moja baada ya nyingine</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><strong>08</strong><span data-sw="Malengo ya kujifunza" data-en="Learning goals">Malengo ya kujifunza</span></div>
+        <div class="stat"><strong>HTML • CSS • JS</strong><span data-sw="Teknolojia za msingi" data-en="Core technologies">Teknolojia za msingi</span></div>
+        <div class="stat"><strong>SW / EN</strong><span data-sw="Lugha mbili" data-en="Two languages">Lugha mbili</span></div>
+      </div>
+    </div>
+
+    <section id="kuhusu">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85" alt="Mtu akijifunza na kufanya kazi kwenye kompyuta">
+          <div class="photo-tag" data-sw="Maarifa ni nguvu ✨" data-en="Knowledge is power ✨">Maarifa ni nguvu ✨</div>
+        </div>
+        <div class="about-copy reveal">
+          <div class="kicker" data-sw="KUHUSU SARAHWEB" data-en="ABOUT SARAHWEB">KUHUSU SARAHWEB</div>
+          <h2 data-sw="Teknolojia iwe rahisi kwa kila mtu." data-en="Making technology easier for everyone.">Teknolojia iwe rahisi kwa kila mtu.</h2>
+          <p data-sw="SarahWeb ni sehemu ya kujifunzia misingi ya kutengeneza tovuti na blog. Lengo ni kukusaidia kuelewa hatua kwa hatua, kujaribu mwenyewe na kujenga ujuzi wako wa kidijitali." data-en="SarahWeb is a learning space for the basics of building websites and blogs. The goal is to help you understand each step, practise independently and grow your digital skills.">SarahWeb ni sehemu ya kujifunzia misingi ya kutengeneza tovuti na blog. Lengo ni kukusaidia kuelewa hatua kwa hatua, kujaribu mwenyewe na kujenga ujuzi wako wa kidijitali.</p>
+          <ul class="ticks">
+            <li data-sw="Mafunzo rahisi yanayofaa wanaoanza." data-en="Beginner-friendly lessons that are easy to follow.">Mafunzo rahisi yanayofaa wanaoanza.</li>
+            <li data-sw="Mifano ya HTML, CSS na JavaScript." data-en="Practical HTML, CSS and JavaScript examples.">Mifano ya HTML, CSS na JavaScript.</li>
+            <li data-sw="Video za YouTube kwa kila lengo la somo." data-en="YouTube videos for every learning goal.">Video za YouTube kwa kila lengo la somo.</li>
+            <li data-sw="Mawasiliano ya haraka kupitia WhatsApp." data-en="Quick support through WhatsApp.">Mawasiliano ya haraka kupitia WhatsApp.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="goals" id="malengo">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker" data-sw="JIFUNZE KWA HATUA" data-en="LEARN STEP BY STEP">JIFUNZE KWA HATUA</div>
+          <h2 data-sw="Malengo na video za kujifunzia" data-en="Learning goals and tutorial videos">Malengo na video za kujifunzia</h2>
+          <p data-sw="Kila lengo lina maelezo mafupi, mambo ya kufanya na video ya YouTube. Bonyeza play ili kujifunza." data-en="Each goal includes a short explanation, practical tasks and a YouTube lesson. Press play to learn.">Kila lengo lina maelezo mafupi, mambo ya kufanya na video ya YouTube. Bonyeza play ili kujifunza.</p>
+        </div>
+        <div class="goal-grid">
+          <article class="goal-card reveal">
+            <div class="goal-top"><span class="goal-number">LENGO 01</span><h3 data-sw="Kuelewa HTML" data-en="Understand HTML">Kuelewa HTML</h3><p data-sw="HTML huunda muundo wa ukurasa wa tovuti. Jifunze kutumia vichwa, aya, picha, viungo na fomu." data-en="HTML creates a webpage's structure. Learn headings, paragraphs, images, links and forms.">HTML huunda muundo wa ukurasa wa tovuti. Jifunze kutumia vichwa, aya, picha, viungo na fomu.</p></div>
+            <ul><li data-sw="Tengeneza ukurasa wenye kichwa na aya." data-en="Create a page with a heading and paragraph.">Tengeneza ukurasa wenye kichwa na aya.</li><li data-sw="Ongeza picha na kiungo." data-en="Add an image and a link.">Ongeza picha na kiungo.</li></ul>
+            <div class="video"><div class="video-label">▶ VIDEO YA YOUTUBE</div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/qz0aGYrrlhU" title="HTML tutorial for beginners" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+          </article>
+
+          <article class="goal-card reveal">
+            <div class="goal-top"><span class="goal-number">LENGO 02</span><h3 data-sw="Kuelewa CSS" data-en="Understand CSS">Kuelewa CSS</h3><p data-sw="CSS hupamba tovuti kwa rangi, fonti, nafasi na mpangilio mzuri unaoendana na simu na kompyuta." data-en="CSS styles a website with colours, fonts, spacing and layouts that work on phones and computers.">CSS hupamba tovuti kwa rangi, fonti, nafasi na mpangilio mzuri unaoendana na simu na kompyuta.</p></div>
+            <ul><li data-sw="Badili rangi na ukubwa wa maandishi." data-en="Change colours and text sizes.">Badili rangi na ukubwa wa maandishi.</li><li data-sw="Tumia Flexbox au Grid kupanga vitu." data-en="Use Flexbox or Grid for layouts.">Tumia Flexbox au Grid kupanga vitu.</li></ul>
+            <div class="video"><div class="video-label">▶ VIDEO YA YOUTUBE</div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Z4pCqK-V_Wo" title="CSS tutorial" loading="lazy" allowfullscreen></iframe></div></div>
+          </article>
+
+          <article class="goal-card reveal">
+            <div class="goal-top"><span class="goal-number">LENGO 03</span><h3 data-sw="Kujifunza JavaScript" data-en="Learn JavaScript">Kujifunza JavaScript</h3><p data-sw="JavaScript huifanya tovuti iwe na mwingiliano kama menyu, vitufe, kubadili lugha na kuhakiki taarifa za fomu." data-en="JavaScript adds interaction such as menus, buttons, language switching and form validation.">JavaScript huifanya tovuti iwe na mwingiliano kama menyu, vitufe, kubadili lugha na kuhakiki taarifa za fomu.</p></div>
+            <ul><li data-sw="Jifunze variables, functions na events." data-en="Learn variables, functions and events.">Jifunze variables, functions na events.</li><li data-sw="Tengeneza kitufe kinachobadili maandishi." data-en="Create a button that changes text.">Tengeneza kitufe kinachobadili maandishi.</li></ul>
+            <div class="video"><div class="video-label">▶ VIDEO YA YOUTUBE</div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/salY_Sm6mv4" title="HTML and JavaScript beginner lesson" loading="lazy" allowfullscreen></iframe></div></div>
+          </article>
+
+          <article class="goal-card reveal">
+            <div class="goal-top"><span class="goal-number">LENGO 04</span><h3 data-sw="Kuchagua jina la Domain" data-en="Choose a domain name">Kuchagua jina la Domain</h3><p data-sw="Chagua jina fupi, rahisi kukumbuka na linaloeleza mada ya tovuti yako. Domain ni anwani ya tovuti mtandaoni." data-en="Choose a short, memorable name that reflects your website's topic. A domain is your website's online address.">Chagua jina fupi, rahisi kukumbuka na linaloeleza mada ya tovuti yako. Domain ni anwani ya tovuti mtandaoni.</p></div>
+            <ul><li data-sw="Andika mapendekezo ya majina matano." data-en="Write down five possible names.">Andika mapendekezo ya majina matano.</li><li data-sw="Kagua upatikanaji wa jina kabla ya kununua." data-en="Check availability before purchasing.">Kagua upatikanaji wa jina kabla ya kununua.</li></ul>
+            <div class="video"><div class="video-label">▶ VIDEO YA YOUTUBE</div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/6WTFepDtJ14" title="How to choose a domain name" loading="lazy" allowfullscreen></iframe></div></div>
+          </article>
+
+          <article class="goal-card reveal">
+            <div class="goal-top"><span class="goal-number">LENGO 05</span><h3 data-sw="Kuandika makala nzuri" data-en="Write helpful blog posts">Kuandika makala nzuri</h3><p data-sw="Andika makala zinazojibu maswali ya wasomaji. Tumia vichwa vidogo, aya fupi, mifano na picha zenye maelezo." data-en="Write posts that answer readers' questions. Use subheadings, short paragraphs, examples and descriptive images.">Andika makala zinazojibu maswali ya wasomaji. Tumia vichwa vidogo, aya fupi, mifano na picha zenye maelezo.</p></div>
+            <ul><li data-sw="Chagua mada moja kwa kila makala." data-en="Choose one topic for each post.">Chagua mada moja kwa kila makala.</li><li data-sw="Soma na sahihisha kabla ya kuchapisha." data-en="Proofread before publishing.">Soma na sahihisha kabla ya kuchapisha.</li></ul>
+            <div class="video"><div class="video-label">▶ VIDEO YA YOUTUBE</div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ZlbHdYMWSOA" title="How to write a blog post" loading="lazy" allowfullscreen></iframe></div></div>
+          </article>
+
+          <article class="goal-card reveal">
+            <div class="goal-top"><span class="goal-number">LENGO 06</span><h3 data-sw="Kutengeneza na kuhifadhi tovuti" data-en="Build and save your website">Kutengeneza na kuhifadhi tovuti</h3><p data-sw="Weka HTML, CSS na JavaScript kwenye mafaili sahihi. Kwa mradi mdogo unaweza kuanza na index.html yenye CSS na JavaScript ndani yake." data-en="Organise HTML, CSS and JavaScript in the right files. For a small project, you can start with an index.html file containing CSS and JavaScript.">Weka HTML, CSS na JavaScript kwenye mafaili sahihi. Kwa mradi mdogo unaweza kuanza na index.html yenye CSS na JavaScript ndani yake.</p></div>
+            <ul><li data-sw="Hifadhi faili kuu kama index.html." data-en="Save the main file as index.html.">Hifadhi faili kuu kama index.html.</li><li data-sw="Fungua kwenye Chrome na ujaribu viungo." data-en="Open in Chrome and test the links.">Fungua kwenye Chrome na ujaribu viungo.</li></ul>
+            <div class="video"><div class="video-label">▶ VIDEO YA YOUTUBE</div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/FQdaUv95mR8" title="Create an HTML website" loading="lazy" allowfullscreen></iframe></div></div>
+          </article>
+
+          <article class="goal-card reveal">
+            <div class="goal-top"><span class="goal-number">LENGO 07</span><h3 data-sw="Kuweka tovuti hewani" data-en="Publish your website online">Kuweka tovuti hewani</h3><p data-sw="Tumia huduma ya hosting ili watu waweze kutembelea tovuti yako kupitia intaneti. Kwa tovuti za HTML unaweza kuanza na huduma za static hosting." data-en="Use a hosting service so people can visit your website online. Static hosting services are a good starting point for HTML websites.">Tumia huduma ya hosting ili watu waweze kutembelea tovuti yako kupitia intaneti. Kwa tovuti za HTML unaweza kuanza na huduma za static hosting.</p></div>
+            <ul><li data-sw="Jifunze kupakia mafaili ya tovuti." data-en="Learn how to upload your website files.">Jifunze kupakia mafaili ya tovuti.</li><li data-sw="Hakikisha anwani inaanza na HTTPS." data-en="Make sure the address uses HTTPS.">Hakikisha anwani inaanza na HTTPS.</li></ul>
+            <div class="video"><div class="video-label">▶ VIDEO YA YOUTUBE</div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/GNWVmiqC2Ro" title="Host a website for free" loading="lazy" allowfullscreen></iframe></div></div>
+          </article>
+
+          <article class="goal-card reveal">
+            <div class="goal-top"><span class="goal-number">LENGO 08</span><h3 data-sw="Kutangaza na kuboresha tovuti" data-en="Promote and improve your website">Kutangaza na kuboresha tovuti</h3><p data-sw="Shirikisha tovuti yako kwenye mitandao ya kijamii, sikiliza maoni ya wasomaji na endelea kuongeza maudhui mapya." data-en="Share your website on social media, listen to readers and keep adding useful content.">Shirikisha tovuti yako kwenye mitandao ya kijamii, sikiliza maoni ya wasomaji na endelea kuongeza maudhui mapya.</p></div>
+            <ul><li data-sw="Shiriki kiungo cha tovuti kwa marafiki." data-en="Share your website link with friends.">Shiriki kiungo cha tovuti kwa marafiki.</li><li data-sw="Sasisha maudhui na kagua tovuti mara kwa mara." data-en="Update content and review your website regularly.">Sasisha maudhui na kagua tovuti mara kwa mara.</li></ul>
+            <div class="video"><div class="video-label">▶ VIDEO YA YOUTUBE</div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/9srnyNC1e_o" title="Deploy a website using Netlify" loading="lazy" allowfullscreen></iframe></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hatua">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="kicker" data-sw="ANZA LEO" data-en="GET STARTED TODAY">ANZA LEO</div>
+          <h2 data-sw="Hatua tatu za kuanza" data-en="Three steps to get started">Hatua tatu za kuanza</h2>
+          <p data-sw="Usihofu kama wewe ni mwanzoni. Fuata hatua hizi na jenga tovuti yako taratibu." data-en="Don't worry if you're a beginner. Follow these steps and build your website gradually.">Usihofu kama wewe ni mwanzoni. Fuata hatua hizi na jenga tovuti yako taratibu.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step reveal"><div class="step-icon">📝</div><h3 data-sw="1. Andaa mafaili" data-en="1. Prepare your files">1. Andaa mafaili</h3><p data-sw="Tengeneza folda ya mradi. Hifadhi ukurasa wako kama index.html. Unaweza kutenganisha style.css na script.js kadri unavyoendelea." data-en="Create a project folder. Save your page as index.html. You can separate style.css and script.js as you progress.">Tengeneza folda ya mradi. Hifadhi ukurasa wako kama index.html. Unaweza kutenganisha style.css na script.js kadri unavyoendelea.</p></article>
+          <article class="step reveal"><div class="step-icon">🧪</div><h3 data-sw="2. Jaribu tovuti" data-en="2. Test your website">2. Jaribu tovuti</h3><p data-sw="Fungua index.html kwenye browser. Kagua menyu, video, picha, lugha na kitufe cha WhatsApp kwenye simu na kompyuta." data-en="Open index.html in a browser. Test the menu, videos, images, language switch and WhatsApp button on mobile and desktop.">Fungua index.html kwenye browser. Kagua menyu, video, picha, lugha na kitufe cha WhatsApp kwenye simu na kompyuta.</p></article>
+          <article class="step reveal"><div class="step-icon">🚀</div><h3 data-sw="3. Chapisha mtandaoni" data-en="3. Publish online">3. Chapisha mtandaoni</h3><p data-sw="Pakia mafaili kwenye Netlify au Cloudflare Pages. Kisha shiriki kiungo cha tovuti yako na watu wengine." data-en="Upload your files to Netlify or Cloudflare Pages. Then share your website link with others.">Pakia mafaili kwenye Netlify au Cloudflare Pages. Kisha shiriki kiungo cha tovuti yako na watu wengine.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="mawasiliano">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker" data-sw="TUWASILIANE" data-en="LET'S CONNECT">TUWASILIANE</div>
+          <h2 data-sw="Una swali? Tuma ujumbe kwa Sarah." data-en="Have a question? Message Sarah.">Una swali? Tuma ujumbe kwa Sarah.</h2>
+          <p data-sw="Jaza fomu. Ujumbe utafunguliwa kwenye WhatsApp ili uweze kuutuma moja kwa moja." data-en="Fill in the form. Your message will open in WhatsApp so you can send it directly.">Jaza fomu. Ujumbe utafunguliwa kwenye WhatsApp ili uweze kuutuma moja kwa moja.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 data-sw="Tuma ujumbe" data-en="Send a message">Tuma ujumbe</h3>
+            <form id="contactForm">
+              <div class="field"><label for="name" data-sw="Jina lako" data-en="Your name">Jina lako</label><input id="name" name="name" type="text" placeholder="Mfano: Asha" required></div>
+              <div class="field"><label for="email" data-sw="Barua pepe (si lazima)" data-en="Email (optional)">Barua pepe (si lazima)</label><input id="email" name="email" type="email" placeholder="jina@example.com"></div>
+              <div class="field"><label for="message" data-sw="Ujumbe wako" data-en="Your message">Ujumbe wako</label><textarea id="message" name="message" rows="4" placeholder="Andika ujumbe wako hapa..." required></textarea></div>
+              <button class="btn btn-wa" type="submit" data-sw="Tuma kupitia WhatsApp ↗" data-en="Send via WhatsApp ↗">Tuma kupitia WhatsApp ↗</button>
+              <p class="form-hint" data-sw="Kumbuka: WhatsApp itafunguka; bonyeza Send ndani ya WhatsApp ili kutuma ujumbe." data-en="Note: WhatsApp will open; press Send in WhatsApp to deliver your message.">Kumbuka: WhatsApp itafunguka; bonyeza Send ndani ya WhatsApp ili kutuma ujumbe.</p>
+            </form>
+          </div>
+          <div class="wa-panel">
+            <div class="wa-icon">💬</div>
+            <h3 data-sw="Ongea na Sarah moja kwa moja" data-en="Chat with Sarah directly">Ongea na Sarah moja kwa moja</h3>
+            <p data-sw="Kwa maswali, ushauri au msaada kuhusu kutengeneza tovuti, nitumie ujumbe WhatsApp." data-en="For questions, advice or help with building a website, send me a WhatsApp message.">Kwa maswali, ushauri au msaada kuhusu kutengeneza tovuti, nitumie ujumbe WhatsApp.</p>
+            <div class="phone">0634 212 964</div>
+            <a class="btn btn-wa" href="https://wa.me/255634212964" target="_blank" rel="noopener">WhatsApp: +255 634 212 964 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>SarahWeb.</strong> <span data-sw="© 2026 Haki zote zimehifadhiwa." data-en="© 2026 All rights reserved.">© 2026 Haki zote zimehifadhiwa.</span></div>
+      <div data-sw="Imejengwa kwa HTML, CSS na JavaScript 💚" data-en="Built with HTML, CSS and JavaScript 💚">Imejengwa kwa HTML, CSS na JavaScript 💚</div>
+    </div>
+  </footer>
+  <button class="backtop" id="backtop" aria-label="Rudi juu" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    let currentLanguage = "sw";
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.getElementById("swBtn").classList.toggle("active", language === "sw");
+      document.getElementById("enBtn").classList.toggle("active", language === "en");
+
+      document.querySelectorAll("[data-sw][data-en]").forEach((element) => {
+        element.innerHTML = element.dataset[language];
+      });
+
+      document.getElementById("name").placeholder = language === "sw" ? "Mfano: Asha" : "Example: Asha";
+      document.getElementById("email").placeholder = language === "sw" ? "jina@example.com" : "name@example.com";
+      document.getElementById("message").placeholder = language === "sw" ? "Andika ujumbe wako hapa..." : "Write your message here...";
+    }
+
+    function toggleMenu() {
+      document.getElementById("navlinks").classList.toggle("open");
+    }
+
+    document.querySelectorAll(".navlinks a").forEach((link) => {
+      link.addEventListener("click", () => document.getElementById("navlinks").classList.remove("open"));
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !message) return;
+
+      const text = currentLanguage === "sw"
+        ? `Habari Sarah, naitwa ${name}.${email ? ` Barua pepe yangu ni ${email}.` : ""}\n\n${message}`
+        : `Hello Sarah, my name is ${name}.${email ? ` My email is ${email}.` : ""}\n\n${message}`;
+
+      const whatsappUrl = `https://wa.me/255634212964?text=${encodeURIComponent(text)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+
+    const backTop = document.getElementById("backtop");
+    window.addEventListener("scroll", () => backTop.classList.toggle("show", window.scrollY > 500));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
